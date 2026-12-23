@@ -56,7 +56,11 @@ function proposalLink(label, href) {
 }
 
 function isActiveProposal(proposal, terminalStatuses) {
-  return !terminalStatuses.has(String(proposal.status || '').toLowerCase());
+  const status = String(proposal.status || '').toLowerCase();
+  if (terminalStatuses.has(status)) return false;
+  if (status === 'submitted') return true;
+  const deadline = proposal.deadline ? Date.parse(proposal.deadline) : NaN;
+  return !Number.isFinite(deadline) || deadline > Date.now();
 }
 
 function proposalMetaItem(label, value) {

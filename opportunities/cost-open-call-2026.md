@@ -2,7 +2,7 @@
 
 **Kind:** network call  
 **Priority:** P1  
-**Status:** open  
+**Status:** closed\
 **Submission window:** 2026-07-31 12:00 CEST — 2026-10-28 12:00 CET  
 **Expected new Actions funded:** up to 80  
 **Primary source:** https://www.cost.eu/funding/open-call-a-simple-one-step-application-process/
@@ -39,7 +39,7 @@ EC's long-term power is not purely financial. A cross-European network can gener
 
 ## Decision test
 
-EC should only attempt to propose an Action in 2026 if it can assemble a credible multi-country proposer network without distracting from higher-probability immediate funding.
+The 2026 submission window ended on 28 October. A future proposal should proceed only if EC can assemble a credible multi-country proposer network without distracting from higher-probability immediate funding.
 
 Alternative strategy: join one or more existing COST Actions that overlap EC's fields and use them to build the relationships required for a stronger future proposal.
 
@@ -47,8 +47,8 @@ Alternative strategy: join one or more existing COST Actions that overlap EC's f
 
 - [ ] Search current/new COST Actions for overlap with digital commons, data governance, semantic web, open science and digital sovereignty.
 - [ ] Identify 10–20 plausible European proposers/partners.
-- [ ] Estimate whether a 2026 submission is mature enough by early October.
-- [ ] If not, prioritise joining relevant Actions and preparing a future proposal.
+- [ ] Monitor the next announced call and assess whether a submission will be mature enough by its deadline.
+- [ ] Prioritise joining relevant Actions and preparing a future proposal if appropriate.
 - [ ] Treat network composition as the central deliverable, not merely the application text.
 
 ## Anti-capture note

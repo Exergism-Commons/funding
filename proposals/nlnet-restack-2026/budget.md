@@ -1,4 +1,4 @@
-# NLnet Restack 2026 — Budget
+# NLnet Restack — Budget
 
 Status: **not costed**
 
