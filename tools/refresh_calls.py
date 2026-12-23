@@ -169,12 +169,25 @@ def render_dossier(row: dict) -> str:
     )
 
 
-def refresh(now: datetime, *, restack_html: str, form_html: str) -> bool:
+def record_source_problem(review_file: Path | None, exc: Exception) -> None:
+    if review_file is None:
+        raise exc
+    message = f"Restack discovery requires review: {exc}"
+    review_file.write_text(message + "\n", encoding="utf-8")
+    print(message)
+
+
+def refresh(now: datetime, *, restack_html: str | None, form_html: str | None, review_file: Path | None = None) -> bool:
     registry = ROOT / "data" / "opportunities.yaml"
     original = registry.read_text(encoding="utf-8")
     updated, closed = close_expired(original, now)
-    opened, deadline = restack_dates(restack_html, form_html)
-    updated, added = add_restack(updated, opened, deadline, now)
+    added = None
+    if restack_html is not None and form_html is not None:
+        try:
+            opened, deadline = restack_dates(restack_html, form_html)
+            updated, added = add_restack(updated, opened, deadline, now)
+        except ValueError as exc:
+            record_source_problem(review_file, exc)
     if updated == original:
         print("Funding call deadlines are current")
         return False
@@ -214,11 +227,17 @@ def refresh(now: datetime, *, restack_html: str, form_html: str) -> bool:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--at", type=datetime.fromisoformat, help="Use an explicit timezone-aware evaluation timestamp")
+    parser.add_argument("--source-review-file", type=Path, help="Record source errors while still processing known deadlines")
     args = parser.parse_args()
     now = args.at or datetime.now(timezone.utc)
     if now.tzinfo is None:
         parser.error("--at requires a timezone offset")
-    refresh(now, restack_html=fetch_page(RESTACK_URL), form_html=fetch_page(FORM_URL))
+    restack_html = form_html = None
+    try:
+        restack_html, form_html = fetch_page(RESTACK_URL), fetch_page(FORM_URL)
+    except (OSError, UnicodeError) as exc:
+        record_source_problem(args.source_review_file, exc)
+    refresh(now, restack_html=restack_html, form_html=form_html, review_file=args.source_review_file)
 
 
 if __name__ == "__main__":

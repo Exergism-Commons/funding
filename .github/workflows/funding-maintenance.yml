@@ -38,7 +38,7 @@ jobs:
         run: |
           set -euo pipefail
           echo "EC_FUNDING_HISTORY_BASE=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
-          python tools/refresh_calls.py
+          python tools/refresh_calls.py --source-review-file "$RUNNER_TEMP/funding-source-review.txt"
           python tools/build_dashboard_data.py
           if [[ -n "$(git diff --name-only -- . ':!data/opportunities.yaml' ':!docs/data/opportunities.json' ':!docs/data/proposals.json' ':!opportunities/**')" ]]; then
             echo 'Unexpected tracked changes outside the call registry and projections' >&2
@@ -118,3 +118,9 @@ jobs:
           done
           echo 'Pages publication could not be verified' >&2
           exit 1
+      - name: Report an official-source discrepancy
+        run: |
+          if [[ -f "$RUNNER_TEMP/funding-source-review.txt" ]]; then
+            cat "$RUNNER_TEMP/funding-source-review.txt" >&2
+            exit 1
+          fi

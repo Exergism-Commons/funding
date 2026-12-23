@@ -1,12 +1,14 @@
 from datetime import date, datetime, timezone
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from refresh_calls import add_restack, close_expired, passed, restack_dates
+from refresh_calls import add_restack, close_expired, passed, refresh, restack_dates
 
 
 REGISTRY = """updated: 2026-12-23
@@ -57,3 +59,16 @@ class RefreshCallsTests(unittest.TestCase):
     def test_existing_identifier_deadline_correction_requires_review(self):
         with self.assertRaises(ValueError):
             add_restack(REGISTRY, date(2026, 11, 3), datetime.fromisoformat("2027-01-04T12:00:00+01:00"), datetime.fromisoformat("2026-12-23T12:00:00+01:00"))
+
+    def test_source_discrepancy_keeps_known_expiry_and_reports_review(self):
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            registry = root / "data" / "opportunities.yaml"
+            registry.parent.mkdir()
+            registry.write_text(REGISTRY, encoding="utf-8")
+            review_file = root / "source-review.txt"
+            with patch("refresh_calls.ROOT", root):
+                self.assertTrue(refresh(datetime.fromisoformat("2027-01-03T11:00:00+00:00"), restack_html="unavailable", form_html="unavailable", review_file=review_file))
+            records = yaml.safe_load(registry.read_text(encoding="utf-8"))["opportunities"]
+            self.assertEqual(records[0]["status"], "closed")
+            self.assertIn("requires review", review_file.read_text(encoding="utf-8"))
