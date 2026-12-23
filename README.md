@@ -128,7 +128,7 @@ See `strategy/funding-strategy.md` and `strategy/anti-capture-policy.md` for the
 
 ## Current priorities
 
-1. NLnet Restack November 2026 call — open until 2027-01-03 12:00 CET; first grants accept EUR 5,000–50,000; evaluate the scoping workspace and current eligibility.
+1. NLnet Restack — consult the [current call registry](data/opportunities.yaml) and evaluate current eligibility and the scoping workspace.
 2. Digital Commons EDIC — establish EC as a visible stakeholder in the European digital-commons network.
 3. Horizon Europe 2027 — enter consortia where EC can own governance/IP/semantics/commons work.
 4. MSCA Postdoctoral Fellowships 2027 — assess EC as a host organisation and identify suitable researcher/supervision architecture.
@@ -140,3 +140,7 @@ See `strategy/funding-strategy.md` and `strategy/anti-capture-policy.md` for the
 ## Status
 
 This repository is intentionally public. Funding is treated as part of EC governance and institutional architecture, not as a private grant-shopping process.
+
+## Automated maintenance
+
+The Funding maintenance workflow runs daily at 06:27 Europe/Madrid and can be dispatched manually. It closes opportunities after their recorded deadlines, checks the official NLnet Restack programme and submission form for the active round, retains persistent identifiers and regenerates the dashboard. New rounds retain the tracking priority for that programme and await a fresh institutional value and risk assessment. Source discrepancies require review and prevent unverified new rounds from being published. Known deadlines are processed independently. The workflow validates the canonical data, persistent history, semantic artifacts, dashboard projection and public Pages response before reporting success. Dependabot tracks workflow and Python dependencies.
