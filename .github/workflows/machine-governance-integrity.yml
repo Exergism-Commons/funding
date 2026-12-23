@@ -118,8 +118,20 @@ jobs:
           python tools/export_publication.py --output-dir publication-a
           python tools/export_publication.py --output-dir publication-b
           diff -ru publication-a publication-b
-          python -m json.tool publication-a/manifest.json >/dev/null
-          test "$(find publication-a/records -type f -name '*.jsonld' | wc -l | tr -d ' ')" = "7"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import yaml
+
+          registry = yaml.safe_load(Path('data/opportunities.yaml').read_text(encoding='utf-8'))
+          expected_count = len(registry['opportunities']) + len(list(Path('knowledge').rglob('*.jsonld')))
+          records = list(Path('publication-a/records').glob('*.jsonld'))
+          manifest = json.loads(Path('publication-a/manifest.json').read_text(encoding='utf-8'))
+          assert len(records) == expected_count == len(manifest['records']), (
+              f'Expected {expected_count} published records, found {len(records)} files and '
+              f"{len(manifest['records'])} manifest entries"
+          )
+          PY
 
       - name: Validate live graph with composed SHACL and authority profiles
         run: python tools/validation_profile.py build-a/funding-governance.ttl
