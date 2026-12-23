@@ -88,14 +88,27 @@ function deadlineContent(value) {
   return { primary: deadlineText, secondary: `${diffDays} ${dayLabel} remaining` };
 }
 
+function hasPassedDeadline(value) {
+  if (!value) return false;
+  const deadline = Date.parse(value);
+  return Number.isFinite(deadline) && deadline <= Date.now();
+}
+
+function isPastOpportunity(opportunity) {
+  return ['closed', 'cancelled'].includes(opportunity.status) || hasPassedDeadline(opportunity.deadline);
+}
+
 function matches(opportunity) {
-  const priorityMatch = state.filter === 'all' || opportunity.priority === state.filter;
+  const past = isPastOpportunity(opportunity);
+  const filterMatch = state.filter === 'past'
+    ? past
+    : !past && (state.filter === 'all' || opportunity.priority === state.filter);
   const haystack = [opportunity.name, opportunity.funder, opportunity.programme, opportunity.ec_role, opportunity.geography, opportunity.next_action]
     .filter(Boolean)
     .join(' ')
     .toLowerCase();
   const queryMatch = !state.query || haystack.includes(state.query);
-  return priorityMatch && queryMatch;
+  return filterMatch && queryMatch;
 }
 
 function safeHttpsUrl(href) {
@@ -141,7 +154,10 @@ function opportunityElement(opportunity) {
   priority.textContent = opportunity.priority || '—';
   const status = document.createElement('span');
   status.className = 'card-status';
-  status.textContent = formatStatus(opportunity.status);
+  const deadlinePassed = hasPassedDeadline(opportunity.deadline);
+  status.textContent = deadlinePassed && ['open', 'forthcoming'].includes(opportunity.status)
+    ? 'deadline passed'
+    : formatStatus(opportunity.status);
   top.append(priority, status);
 
   const title = document.createElement('h3');

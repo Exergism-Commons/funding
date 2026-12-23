@@ -266,7 +266,7 @@ def emit(path: Path, payload: dict[str, Any], check: bool) -> bool:
         return True
 
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(expected, encoding="utf-8")
+    path.write_text(expected, encoding="utf-8", newline="\n")
     print(f"wrote: {label}")
     return True
 

@@ -34,6 +34,8 @@ Proposal lifecycle state is a controlled value. Current values are:
 
 `awarded` and `rejected` are terminal states and MUST NOT appear in the dashboard section labelled “Active proposals”. Unknown, missing or misspelled proposal states MUST fail projection generation instead of being treated as active.
 
+The dashboard also excludes unsubmitted drafts after the linked opportunity's deadline, while submitted applications can remain active while awaiting an outcome. This display rule does not alter canonical proposal state.
+
 ### Partnership
 
 A **partnership** is a durable institutional relationship or strategic network object, not necessarily a funding call. Partnership knowledge belongs under `partnerships/`.
@@ -82,11 +84,13 @@ Narrative dossiers provide analysis and context but MUST not silently override s
 
 The dashboard preserves deadline cutoff times and their source UTC offsets instead of converting them to the browser's local timezone. Proposal metadata is rendered as text nodes, and proposal links are restricted to validated HTTPS URLs before insertion into the document.
 
+Current opportunities exclude closed or cancelled records and calls whose deadlines have passed. Past calls remain accessible through the dashboard's past-call filter and the canonical registry. A passed deadline can be shown even before the recorded lifecycle state is updated.
+
 ## Relationship example
 
 ```text
-opportunity: nlnet-2026-09
-  programme: NLnet open technology grants
+opportunity: nlnet-2026-11
+  programme: Restack Fund / Open Internet Stack
         ↓
 proposal: nlnet-restack-2026
 ```

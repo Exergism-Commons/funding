@@ -1,4 +1,4 @@
-# NLnet Restack 2026 — AI provenance
+# NLnet Restack — AI provenance
 
 This file records generative-AI assistance used while preparing the proposal and its supporting infrastructure.
 
@@ -11,6 +11,11 @@ It is **not** intended to replace any interaction log that NLnet requires at sub
 - Scope: design and implementation of Git-native proposal metadata, deterministic dashboard-data generation, web presentation and CI synchronization for the public funding repository.
 - Canonical evidence: Git commits, pull-request diff, review history and CI results for the corresponding implementation branch/PR.
 - Proposal content generated in this step: only scaffolding and status metadata; no final NLnet narrative, technical milestones or requested amount were fixed.
+
+## 2026-12-23 — call tracking
+
+- Tool/model family: OpenAI ChatGPT / Codex-assisted workflow.
+- Scope: administrative update of the closed call, current opportunity reference and dashboard metadata. The existing proposal and budget remain at the scoping stage.
 
 ## Logging rule for subsequent proposal work
 

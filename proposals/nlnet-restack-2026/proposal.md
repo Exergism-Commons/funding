@@ -1,8 +1,8 @@
-# NLnet Restack 2026 — Exergism Commons
+# NLnet Restack — Exergism Commons (January 2027 round)
 
 Status: **scoping**
 
-This is the public working document for the Exergism Commons NLnet Restack 2026 proposal.
+This is the public scoping workspace for the Exergism Commons NLnet Restack proposal. It was created for the September 2026 call and is now linked to the November 2026 round for review of feasibility.
 
 The technical scope, milestones and requested amount are deliberately not fixed yet. They should only be committed once the proposed deliverable is narrow enough to be completed, reviewed and defended as a first NLnet grant.
 
@@ -32,10 +32,10 @@ The technical scope, milestones and requested amount are deliberately not fixed 
 ## Submission constraints
 
 - Fund: Restack Fund.
-- Deadline: 2026-11-03 12:00 CET.
+- Current call and deadline: see the [November 2026 opportunity dossier](../../opportunities/nlnet-2026-11.md).
 - First-grant range: EUR 5,000–50,000.
 - Proposal work is versioned publicly in this repository.
-- Generative-AI assistance used during proposal preparation must be disclosed according to the applicable NLnet policy and recorded in `ai-provenance.md` and/or linked trace artifacts.
+- Review and comply with the applicable [NLnet generative AI policy](https://nlnet.nl/news/2026/20261020-AI-policy.html). Tracking assistance is recorded in `ai-provenance.md`.
 
 ## Next decision
 

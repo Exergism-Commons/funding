@@ -128,11 +128,11 @@ See `strategy/funding-strategy.md` and `strategy/anti-capture-policy.md` for the
 
 ## Current priorities
 
-1. NLnet September 2026 call — open until 2026-11-03 12:00 CET; first grants accept EUR 5,000–50,000; scope and cost the Restack proposal.
+1. NLnet Restack November 2026 call — open until 2027-01-03 12:00 CET; first grants accept EUR 5,000–50,000; evaluate the scoping workspace and current eligibility.
 2. Digital Commons EDIC — establish EC as a visible stakeholder in the European digital-commons network.
 3. Horizon Europe 2027 — enter consortia where EC can own governance/IP/semantics/commons work.
 4. MSCA Postdoctoral Fellowships 2027 — assess EC as a host organisation and identify suitable researcher/supervision architecture.
-5. COST Open Call 2026 — assess a European network around digital commons governance.
+5. COST Open Call 2026 closed on 2026-10-28 — identify relevant existing Actions and monitor the next call for a network around digital commons governance.
 6. Build recurring unrestricted funding through sponsorship, membership, donations and mission-aligned services.
 7. Build the legal, accounting and governance foundations required for an eventual EC Endowment.
 8. Expand the machine-readable governance profile from validation into versioned decision, concentration, treasury and Endowment audit trails.

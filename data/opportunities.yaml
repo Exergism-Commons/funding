@@ -1,5 +1,5 @@
 schema_version: 3
-updated: 2026-09-04
+updated: 2026-12-23
 currency_default: EUR
 
 classification:
@@ -39,7 +39,7 @@ opportunities:
     name: NLnet Foundation calls — September 2026
     funder: NLnet Foundation
     programme: NLnet open technology grants
-    status: open
+    status: closed
     opens: 2026-09-03
     deadline: 2026-11-03T12:00:00+01:00
     geography: international
@@ -59,17 +59,40 @@ opportunities:
     network_value: 0.65
     recurrence: 0.80
     priority: P0
-    next_action: "Scope the NLnet Restack proposal into one concrete technical deliverable with measurable milestones and a defensible budget."
+    next_action: "Retain the closed September call for reference; review the November 2026 round under nlnet-2026-11."
     dossier_path: opportunities/nlnet-2026-09.md
     sources:
+      - https://nlnet.nl/news/2026/20260903-call.html
+
+  - id: nlnet-2026-11
+    kind: funding_call
+    name: NLnet Restack — November 2026 call
+    funder: NLnet Foundation
+    programme: Restack Fund / Open Internet Stack
+    status: open
+    opens: 2026-11-03
+    deadline: 2027-01-03T12:00:00+01:00
+    geography: international
+    funding:
+      min: 5000
+      max: 50000
+      note: "First grants accept requests from EUR 5,000 to EUR 50,000."
+    ec_role: direct_applicant
+    priority: P0
+    next_action: "Review the current eligibility and human-authorship policy, reassess the institutional value and feasibility of the scoping draft before the January deadline."
+    dossier_path: opportunities/nlnet-2026-11.md
+    sources:
+      - https://nlnet.nl/news/2026/20261103-call.html
+      - https://nlnet.nl/restack/
       - https://nlnet.nl/propose/
+      - https://nlnet.nl/news/2026/20261020-AI-policy.html
 
   - id: cost-open-call-2026
     kind: network_call
     name: COST Open Call 2026
     funder: COST Association
     programme: COST Actions
-    status: open
+    status: closed
     opens: 2026-07-31T12:00:00+02:00
     deadline: 2026-10-28T12:00:00+01:00
     geography: europe
@@ -87,7 +110,7 @@ opportunities:
     network_value: 1.00
     recurrence: 0.65
     priority: P1
-    next_action: "Assess feasibility of a Digital Commons Governance network and identify proposers across COST countries."
+    next_action: "Identify relevant existing COST Actions and monitor the next published call for a Digital Commons Governance network."
     dossier_path: opportunities/cost-open-call-2026.md
     sources:
       - https://www.cost.eu/funding/open-call-a-simple-one-step-application-process/
